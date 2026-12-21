@@ -310,13 +310,13 @@
 
   function vulInhoud() {
     vulTeksten();
-    const mededeling = document.getElementById("hero-mededeling");
-    if (mededeling) {
-      const tekst = haal("hero.mededeling.tekst");
-      const totEnMet = haal("hero.mededeling.tot_en_met");
-      const vandaag = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Amsterdam" }).format(new Date());
-      mededeling.hidden = typeof tekst !== "string" || !tekst.trim() || Boolean(totEnMet && vandaag > totEnMet);
-    }
+    const tekst = haal("hero.mededeling.tekst");
+    const totEnMet = haal("hero.mededeling.tot_en_met");
+    const vandaag = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Amsterdam" }).format(new Date());
+    const toonMededeling = typeof tekst === "string" && tekst.trim() && (!totEnMet || vandaag <= totEnMet);
+    document.querySelectorAll("[data-mededeling]").forEach((mededeling) => {
+      mededeling.hidden = !toonMededeling;
+    });
     vulLinks();
     vulRecept();
     vulMarquee();

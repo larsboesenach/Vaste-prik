@@ -137,6 +137,35 @@ p {
   padding: 1rem;
   background: transparent;
 }
+.site-header-wrap:has(.site-mededeling:not([hidden])) {
+  position: sticky;
+  padding-top: 0;
+}
+.site-mededeling {
+  margin-bottom: 0.45rem;
+  background: var(--vp-rust);
+  color: var(--vp-cream);
+  border-radius: 0 0 0.75rem 0.75rem;
+  font-size: 0.9rem;
+  text-align: center;
+}
+.site-mededeling a {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 0.65rem;
+  padding: 0.45rem 0.75rem;
+}
+.site-mededeling a span {
+  text-decoration: underline;
+}
+.site-mededeling a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
+}
+html:has(.site-mededeling:not([hidden])) {
+  scroll-padding-top: 9rem;
+}
 .site-header {
   border-bottom: 1px solid rgba(63, 83, 39, 0.1);
   border-radius: 1rem;
