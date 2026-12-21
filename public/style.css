@@ -424,12 +424,12 @@ body:has(.mededeling-dialog[open]) {
 .mededeling-icoon {
   display: grid;
   place-items: center;
-  width: 3.5rem;
-  height: 3.5rem;
+  width: 4.5rem;
+  height: 4.5rem;
   margin: 0 auto 0.85rem;
   border-radius: 50%;
   background: var(--vp-lime);
-  font-size: 1.85rem;
+  font-size: 2.6rem;
 }
 .mededeling-dialog h2 {
   font-size: clamp(1.65rem, 5vw, 2.1rem);
@@ -437,6 +437,32 @@ body:has(.mededeling-dialog[open]) {
 }
 .mededeling-dialog p {
   margin: 0.75rem 0 1.25rem;
+}
+.mededeling-beweeg {
+  margin-bottom: 1.25rem;
+}
+.mededeling-label {
+  display: inline-block;
+  padding: 0.25rem 0.8rem;
+  border-radius: 999px;
+  color: #281d15;
+  font-size: 0.9rem;
+}
+.mededeling-beweegdata {
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--vp-rust);
+}
+.mededeling-beweegdata li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 0.65rem;
+}
+.mededeling-dialog .mededeling-toelichting {
+  margin: 0.4rem 0 0;
+  font-size: 0.9rem;
 }
 .mededeling-dialog .btn:focus-visible {
   outline: 2px solid var(--vp-rust);

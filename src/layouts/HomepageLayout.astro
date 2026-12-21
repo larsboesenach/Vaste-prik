@@ -35,7 +35,7 @@
     }
   </script>
   <title>Buurtzorgcafé Vaste Prik | Gezondheid, koffie en ontmoeting in Amsterdam-Oost</title>
-  <link rel="stylesheet" href="style.css?v=5" />
+  <link rel="stylesheet" href="style.css?v=6" />
 </head>
 <body>
 
@@ -110,6 +110,11 @@
     <span class="mededeling-icoon" aria-hidden="true">🎄</span>
     <h2 id="mededeling-titel" data-c="hero.mededeling.titel">Mededeling</h2>
     <p id="mededeling-tekst" data-c="hero.mededeling.tekst"></p>
+    <div class="mededeling-beweeg" hidden>
+      <strong class="mededeling-label"></strong>
+      <ul class="mededeling-beweegdata"></ul>
+      <p class="mededeling-toelichting" data-c="hero.mededeling.beweeg_toelichting"></p>
+    </div>
     <form method="dialog">
       <button class="btn btn-solid" autofocus>Sluiten</button>
     </form>
@@ -151,6 +156,6 @@
     }
   </script>
 
-  <script is:inline src="script.js?v=3"></script>
+  <script is:inline src="script.js?v=4"></script>
 </body>
 </html>

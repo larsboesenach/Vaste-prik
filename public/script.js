@@ -308,6 +308,33 @@
     });
   }
 
+  function vulBeweegmededeling(dialoog, datums) {
+    const afspraken = haal("agenda.beweegspreekuur.afspraken");
+    if (!Array.isArray(datums) || !Array.isArray(afspraken)) return;
+
+    const formatter = new Intl.DateTimeFormat("nl-NL", { weekday: "long", day: "numeric", month: "long" });
+    const rijen = datums.flatMap((datum) => {
+      const afspraak = afspraken.find((item) => item?.datum === datum && !item.afgelast);
+      const dag = parseDatum(datum);
+      if (!afspraak || !dag) return [];
+
+      const rij = document.createElement("li");
+      rij.append(
+        tekstElt("strong", "", formatter.format(dag)),
+        tekstElt("strong", "", afspraak.tijd || BEWEEGSPREEKUUR.tijd)
+      );
+      return [rij];
+    });
+    if (!rijen.length) return;
+
+    const blok = dialoog.querySelector(".mededeling-beweeg");
+    const label = blok.querySelector(".mededeling-label");
+    label.textContent = BEWEEGSPREEKUUR.label;
+    label.style.backgroundColor = BEWEEGSPREEKUUR.kleur;
+    blok.querySelector(".mededeling-beweegdata").replaceChildren(...rijen);
+    blok.hidden = false;
+  }
+
   function toonMededeling() {
     const dialoog = document.getElementById("hero-mededeling");
     const tekst = haal("hero.mededeling.tekst");
@@ -318,7 +345,8 @@
     if (totEnMet && vandaag > totEnMet) return;
 
     const sleutel = "vaste-prik.mededeling-gesloten";
-    const versie = JSON.stringify([haal("hero.mededeling.titel"), tekst, totEnMet]);
+    const beweegdata = haal("hero.mededeling.beweegdata");
+    const versie = JSON.stringify([haal("hero.mededeling.titel"), tekst, totEnMet, beweegdata]);
     try {
       if (sessionStorage.getItem(sleutel) === versie) return;
       dialoog.addEventListener("close", () => {
@@ -332,6 +360,7 @@
       // De mededeling blijft beschikbaar als opslag geblokkeerd is.
     }
 
+    vulBeweegmededeling(dialoog, beweegdata);
     dialoog.showModal();
   }
 

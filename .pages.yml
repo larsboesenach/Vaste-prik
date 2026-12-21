@@ -43,6 +43,16 @@ content:
               - name: tekst
                 label: Tekst (leeg laten om de mededeling te verbergen)
                 type: text
+              - name: beweegdata
+                label: Beweegspreekuren in de mededeling
+                description: Kies dezelfde datums als bij Beweegspreekuur in de agenda.
+                type: date
+                list: true
+                options:
+                  format: yyyy-MM-dd
+              - name: beweeg_toelichting
+                label: Toelichting bij het Beweegspreekuur
+                type: text
               - name: tot_en_met
                 label: Zichtbaar tot en met (optioneel)
                 type: date
