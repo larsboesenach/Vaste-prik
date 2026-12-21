@@ -308,21 +308,42 @@
     });
   }
 
-  function vulInhoud() {
-    vulTeksten();
+  function toonMededeling() {
+    const dialoog = document.getElementById("hero-mededeling");
     const tekst = haal("hero.mededeling.tekst");
+    if (!dialoog || typeof tekst !== "string" || !tekst.trim()) return;
+
     const totEnMet = haal("hero.mededeling.tot_en_met");
     const vandaag = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Amsterdam" }).format(new Date());
-    const toonMededeling = typeof tekst === "string" && tekst.trim() && (!totEnMet || vandaag <= totEnMet);
-    document.querySelectorAll("[data-mededeling]").forEach((mededeling) => {
-      mededeling.hidden = !toonMededeling;
-    });
+    if (totEnMet && vandaag > totEnMet) return;
+
+    const sleutel = "vaste-prik.mededeling-gesloten";
+    const versie = JSON.stringify([haal("hero.mededeling.titel"), tekst, totEnMet]);
+    try {
+      if (sessionStorage.getItem(sleutel) === versie) return;
+      dialoog.addEventListener("close", () => {
+        try {
+          sessionStorage.setItem(sleutel, versie);
+        } catch {
+          // De bezoeker kan de dialoog ook sluiten als opslag geblokkeerd is.
+        }
+      }, { once: true });
+    } catch {
+      // De mededeling blijft beschikbaar als opslag geblokkeerd is.
+    }
+
+    dialoog.showModal();
+  }
+
+  function vulInhoud() {
+    vulTeksten();
     vulLinks();
     vulRecept();
     vulMarquee();
     vulFaq();
     vulVerhalen();
     vulActiviteiten();
+    toonMededeling();
   }
 
   // Deze maand en volgende maand worden automatisch berekend vanaf

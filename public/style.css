@@ -137,35 +137,6 @@ p {
   padding: 1rem;
   background: transparent;
 }
-.site-header-wrap:has(.site-mededeling:not([hidden])) {
-  position: sticky;
-  padding-top: 0;
-}
-.site-mededeling {
-  margin-bottom: 0.45rem;
-  background: var(--vp-rust);
-  color: var(--vp-cream);
-  border-radius: 0 0 0.75rem 0.75rem;
-  font-size: 0.9rem;
-  text-align: center;
-}
-.site-mededeling a {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0 0.65rem;
-  padding: 0.45rem 0.75rem;
-}
-.site-mededeling a span {
-  text-decoration: underline;
-}
-.site-mededeling a:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: -4px;
-}
-html:has(.site-mededeling:not([hidden])) {
-  scroll-padding-top: 9rem;
-}
 .site-header {
   border-bottom: 1px solid rgba(63, 83, 39, 0.1);
   border-radius: 1rem;
@@ -315,16 +286,6 @@ html:has(.site-mededeling:not([hidden])) {
 .hero-copy .lead {
   max-width: 30rem;
 }
-.hero-mededeling {
-  margin: 1.25rem 0;
-  padding: 1rem 1.25rem;
-  border-left: 4px solid var(--vp-green);
-  border-radius: 0.75rem;
-  background: rgba(255, 255, 255, 0.7);
-}
-.hero-mededeling p + p {
-  margin-top: 0.35rem;
-}
 .hero-buttons {
   margin-top: 2rem;
   display: flex;
@@ -405,6 +366,49 @@ html:has(.site-mededeling:not([hidden])) {
   outline: 3px solid var(--vp-orange);
   outline-offset: 4px;
 }
+.mededeling-dialog {
+  position: fixed;
+  inset: 0;
+  width: min(29rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: clamp(1.35rem, 5vw, 2.25rem);
+  overflow: auto;
+  border: 2px solid var(--vp-pink);
+  border-radius: 1.5rem;
+  background: var(--vp-cream);
+  color: var(--vp-green);
+  text-align: center;
+  box-shadow: 0 1rem 3rem rgba(32, 40, 22, 0.28);
+}
+.mededeling-dialog::backdrop {
+  background: rgba(32, 40, 22, 0.5);
+}
+body:has(.mededeling-dialog[open]) {
+  overflow: hidden;
+}
+.mededeling-icoon {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin: 0 auto 0.85rem;
+  border-radius: 50%;
+  background: var(--vp-lime);
+  font-size: 1.85rem;
+}
+.mededeling-dialog h2 {
+  font-size: clamp(1.65rem, 5vw, 2.1rem);
+  line-height: 1.12;
+}
+.mededeling-dialog p {
+  margin: 0.75rem 0 1.25rem;
+}
+.mededeling-dialog .btn:focus-visible {
+  outline: 2px solid var(--vp-rust);
+  outline-offset: 3px;
+}
+
 .lightbox {
   width: min(92vw, 72rem);
   max-width: none;

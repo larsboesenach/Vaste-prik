@@ -35,18 +35,12 @@
     }
   </script>
   <title>Buurtzorgcafé Vaste Prik | Gezondheid, koffie en ontmoeting in Amsterdam-Oost</title>
-  <link rel="stylesheet" href="style.css?v=3" />
+  <link rel="stylesheet" href="style.css?v=4" />
 </head>
 <body>
 
   <!-- Nav -->
   <div class="site-header-wrap">
-    <div class="site-mededeling" data-mededeling hidden>
-      <a href="#hero-mededeling">
-        <strong data-c="hero.mededeling.titel"></strong>
-        <span>Bekijk wat doorgaat</span>
-      </a>
-    </div>
     <header class="site-header">
       <div class="wrap header-inner">
         <a href="#top" class="brand brand-new" aria-label="Vaste Prik, nieuw logo">
@@ -112,6 +106,15 @@
     </div>
   </footer>
 
+  <dialog class="mededeling-dialog" id="hero-mededeling" aria-labelledby="mededeling-titel" aria-describedby="mededeling-tekst">
+    <span class="mededeling-icoon" aria-hidden="true">🎄</span>
+    <h2 id="mededeling-titel" data-c="hero.mededeling.titel">Mededeling</h2>
+    <p id="mededeling-tekst" data-c="hero.mededeling.tekst"></p>
+    <form method="dialog">
+      <button class="btn btn-solid" autofocus>Sluiten</button>
+    </form>
+  </dialog>
+
   <dialog class="lightbox" id="lightbox" aria-label="Vergrote afbeelding">
     <button class="lightbox-close" type="button" aria-label="Afbeelding sluiten">&times;</button>
     <img class="lightbox-image" alt="" />
@@ -148,6 +151,6 @@
     }
   </script>
 
-  <script is:inline src="script.js?v=2"></script>
+  <script is:inline src="script.js?v=3"></script>
 </body>
 </html>
