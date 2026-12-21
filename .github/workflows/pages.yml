@@ -68,7 +68,7 @@ jobs:
   deploy:
     name: GitHub Pages publiceren
     needs: build
-    if: github.ref == 'refs/heads/main'
+    if: ${{ !cancelled() && needs.build.result == 'success' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     permissions:
       pages: write
