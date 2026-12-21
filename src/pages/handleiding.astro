@@ -339,7 +339,7 @@
           <li>De naam en tijd van Koffie &amp; Inloop pas je aan bij <span class="veld">Agenda</span> → <span class="veld">Terugkerende activiteit en losse activiteitennamen</span>. De vaste dagen pas je daar niet aan.</li>
         </ul>
         <div class="guide-note warn">
-          <p><strong>Let op:</strong> deze teksten worden niet automatisch aan elkaar gekoppeld. Werk elke plek bij waar de openingstijden genoemd worden, ook eventuele antwoorden bij <span class="veld">Veelgestelde vragen</span>. Schrijf de dagen en tijden daar voluit; gebruik geen invulcodes zoals <strong>{dagen}</strong> of <strong>{tot}</strong>.</p>
+          <p><strong>Let op:</strong> deze teksten worden niet automatisch aan elkaar gekoppeld. Werk elke plek bij waar de openingstijden genoemd worden, ook eventuele antwoorden bij <span class="veld">Veelgestelde vragen</span>. Schrijf de dagen en tijden daar voluit; gebruik geen invulcodes zoals <strong>&#123;dagen&#125;</strong> of <strong>&#123;tot&#125;</strong>.</p>
           <p>Veranderen de dagen waarop Koffie &amp; Inloop automatisch wordt herhaald? Vraag de webbouwer om de kalenderlogica aan te passen en controleer daarna de agenda.</p>
         </div>
       </div>
@@ -476,7 +476,7 @@
     <img class="lightbox-image" alt="" />
   </dialog>
 
-  <script>
+  <script is:inline>
     document.getElementById('footer-year').textContent = '© ' + new Date().getFullYear();
 
     const lightbox = document.getElementById('guide-lightbox');

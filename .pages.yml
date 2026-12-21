@@ -2,8 +2,8 @@
 # Docs: https://pagescms.org/docs/
 
 media:
-  input: assets          # foto's worden in de map assets/ opgeslagen
-  output: assets         # en zo in content.json gezet (relatief, dus werkt ook op github.io/Vaste-prik/)
+  input: public/assets   # map voor uploads in GitHub
+  output: assets         # relatief pad in het inhoudsbestand
   rename: safe           # bestandsnamen automatisch "schoon" maken
   categories: [image]
 
@@ -11,7 +11,7 @@ content:
   - name: inhoud
     label: Vaste Prik Website - Contend editing tool
     type: file
-    path: content.json
+    path: src/data/content.json
     format: json
     fields:
 
