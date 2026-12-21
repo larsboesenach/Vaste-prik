@@ -68,6 +68,12 @@
   ],
   "agenda": {
     "intro": "We zijn open op dinsdag en vrijdag van 11:00 tot 15:00. Daarnaast staan er elke maand vaste momenten en wisselende activiteiten op de kalender.",
+    "sluiting": {
+      "titel": "Kerstvakantie",
+      "van": "2026-12-22",
+      "tot_en_met": "2027-01-08",
+      "tekst": "In de roze periode is er geen gewone Koffie & Inloop. De eerste reguliere inloop is weer op dinsdag 12 januari. De kerstmarkt en het Beweegspreekuur gaan door op de geplande data."
+    },
     "notitie": "Daarnaast zijn er wisselende extra's. Kijk op deze agenda en houdt het prikbord in het café in de gaten! ",
     "losse_activiteiten": [
       {

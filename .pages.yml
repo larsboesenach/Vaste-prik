@@ -142,6 +142,27 @@ content:
           - name: intro
             label: Inleiding
             type: text
+          - name: sluiting
+            label: Sluitingsperiode in de kalender
+            description: Markeert dagen in de kalender. Zet een vervallen inloop ook bij de eenmalige wijzigingen op afgelast.
+            type: object
+            fields:
+              - name: titel
+                label: Kop (leeg laten om de melding te verbergen)
+                type: string
+              - name: van
+                label: Eerste dag
+                type: date
+                options:
+                  format: yyyy-MM-dd
+              - name: tot_en_met
+                label: Laatste dag
+                type: date
+                options:
+                  format: yyyy-MM-dd
+              - name: tekst
+                label: Uitleg
+                type: text
           - name: notitie
             label: Tekst onder de kalender
             type: text

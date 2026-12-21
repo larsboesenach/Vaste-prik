@@ -899,6 +899,24 @@ body:has(.mededeling-dialog[open]) {
   box-shadow: 0 0 0 1px rgba(63, 83, 39, 0.1) inset;
   padding: 1rem;
 }
+.agenda-sluiting {
+  margin-bottom: 1rem;
+  padding: 0.8rem 1rem;
+  border-left: 4px solid var(--vp-rust);
+  border-radius: 0.75rem;
+  background: #faeee8;
+}
+.agenda-sluiting strong,
+.agenda-sluiting-label {
+  color: var(--vp-rust);
+}
+.agenda-sluiting p + p {
+  margin-top: 0.2rem;
+}
+.agenda-sluiting-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+}
 @media (min-width: 640px) {
   .calendar-wrap {
     padding: 1.5rem;
@@ -944,6 +962,10 @@ body:has(.mededeling-dialog[open]) {
 }
 .day-cell.has-events {
   background: var(--vp-cream);
+}
+.day-cell.is-sluitingsdag {
+  background: #faeee8;
+  box-shadow: 0 0 0 1px var(--vp-pink) inset;
 }
 .day-cell.is-today {
   border: 2px solid var(--vp-rust);
@@ -1021,6 +1043,7 @@ body:has(.mededeling-dialog[open]) {
 
   .mobile-day-header {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: flex-start;
     gap: 0.5rem;

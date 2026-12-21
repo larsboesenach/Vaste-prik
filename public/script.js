@@ -654,6 +654,25 @@
     const dagenInMaand = new Date(jaar, maand + 1, 0).getDate();
     const vandaag = new Date();
     const dagNamen = ["zondag", "maandag", "dinsdag", "woensdag", "donderdag", "vrijdag", "zaterdag"];
+    const sluiting = haal("agenda.sluiting");
+    const sluitingsmelding = document.getElementById("agenda-sluiting");
+    const toontSluiting = Boolean(sluiting?.titel && parseDatum(sluiting.van) && parseDatum(sluiting.tot_en_met) &&
+      sluiting.van <= sluiting.tot_en_met &&
+      sluiting.van <= datumSleutel(jaar, maand, dagenInMaand) &&
+      sluiting.tot_en_met >= datumSleutel(jaar, maand, 1));
+    const isSluitingsdag = (dag) => {
+      const datum = datumSleutel(jaar, maand, dag);
+      return toontSluiting && sluiting.van <= datum && datum <= sluiting.tot_en_met;
+    };
+
+    if (sluitingsmelding) {
+      sluitingsmelding.hidden = !toontSluiting;
+      if (toontSluiting) {
+        sluitingsmelding.querySelector("#agenda-sluiting-titel").textContent =
+          `${sluiting.titel} · ${datumKort(sluiting.van)} t/m ${datumKort(sluiting.tot_en_met)}`;
+        sluitingsmelding.querySelector("#agenda-sluiting-tekst").textContent = sluiting.tekst || "";
+      }
+    }
 
     if (mobileAgenda) {
       let toggle = document.getElementById("mobile-past-toggle");
@@ -701,6 +720,8 @@
           if (acts.length || extras.length) cellClasses.push("has-events");
           if (isVandaag) cellClasses.push("is-today");
           if (isPast) cellClasses.push("is-past");
+          const sluitingsdag = isSluitingsdag(date.getDate());
+          if (sluitingsdag) cellClasses.push("is-sluitingsdag");
 
           const cell = elt("div", cellClasses.join(" "));
           const header = elt("div", "mobile-day-header");
@@ -711,6 +732,7 @@
             year: "numeric"
           }).format(date);
           header.appendChild(elt("span", "mobile-day-date", formattedDate));
+          if (sluitingsdag) header.appendChild(elt("span", "agenda-sluiting-label", sluiting.titel));
           cell.appendChild(header);
 
           const eventsWrap = elt("div", "day-events mobile-day-events");
@@ -771,6 +793,7 @@
         if (acts.length || extras.length) cellClasses.push("has-events");
         if (isVandaag) cellClasses.push("is-today");
         if (isPast) cellClasses.push("is-past");
+        if (isSluitingsdag(dag)) cellClasses.push("is-sluitingsdag");
 
         const cell = elt("div", cellClasses.join(" "));
         cell.appendChild(elt("div", "day-number", String(dag)));
