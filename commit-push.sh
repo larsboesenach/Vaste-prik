@@ -14,6 +14,12 @@ if ! git remote get-url origin >/dev/null 2>&1; then
   exit 1
 fi
 
+BRANCH="$(git branch --show-current)"
+if [ -z "$BRANCH" ] || [ "$BRANCH" = "main" ]; then
+  echo "Kies eerst in Stacki een werkbranch voor je wijzigingen."
+  exit 1
+fi
+
 DATE=$(date +"%d-%m-%Y")
 COMMIT_MESSAGE="Wijzigingen van ${DATE} - Website update"
 
@@ -26,7 +32,7 @@ git add -A
 
 git commit -m "$COMMIT_MESSAGE"
 
-echo "🚀 Pushen naar origin/main..."
-git push origin HEAD:main
+echo "🚀 Pushen naar origin/$BRANCH..."
+git push --set-upstream origin "refs/heads/$BRANCH:refs/heads/$BRANCH"
 
 echo "✅ Commit en push voltooid."

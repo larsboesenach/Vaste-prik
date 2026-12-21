@@ -1,0 +1,81 @@
+name: Astro en GitHub Pages
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: astro-pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  prune:
+    name: Agenda opschonen
+    if: github.event_name == 'schedule' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: node .github/scripts/prune-agenda.mjs
+      - name: Opgeschoonde agenda opslaan
+        run: |
+          if git diff --quiet -- src/data/content.json; then
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/content.json
+          git commit -m "chore: remove expired agenda items"
+          git push origin HEAD:main
+
+  build:
+    name: Astro bouwen
+    needs: prune
+    if: ${{ !cancelled() && (needs.prune.result == 'success' || needs.prune.result == 'skipped') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          # A scheduled run must build the commit just written by the prune job.
+          ref: ${{ github.event_name == 'schedule' && 'refs/heads/main' || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: dist
+
+  deploy:
+    name: GitHub Pages publiceren
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

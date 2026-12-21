@@ -1,6 +1,6 @@
 import { readFile, writeFile } from "node:fs/promises";
 
-const contentPath = new URL("../../content.json", import.meta.url);
+const contentPath = new URL("../../src/data/content.json", import.meta.url);
 const today = process.env.PRUNE_AS_OF || new Date().toISOString().slice(0, 10);
 const dryRun = process.argv.includes("--dry-run");
 

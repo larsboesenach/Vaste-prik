@@ -3,7 +3,7 @@
 
    • Alle teksten, foto's en contactgegevens staan in content.json
      (te bewerken via Pages CMS). Dit script laadt dat bestand en
-     vult de pagina. De tekst die al in index.html staat blijft
+     vult de pagina. De tekst die al in de Astro-pagina staat blijft
      als vangnet staan voor het geval content.json niet laadt.
    • De agenda werkt zichzelf bij: alleen de datum van vandaag
      is nodig. Welke activiteit op welke dag valt (bijv. "eerste
@@ -584,6 +584,7 @@
     const grid = document.getElementById("calendar-grid");
     const legend = document.getElementById("calendar-legend");
     const calendarWrap = document.querySelector(".calendar-wrap");
+    if (!grid || !legend || !calendarWrap) return;
     const mobileAgenda = window.matchMedia("(max-width: 1030px)").matches;
     grid.innerHTML = "";
     legend.innerHTML = "";
@@ -867,7 +868,7 @@
       toonMaand(actieveOffset);
     })
     .catch((err) => {
-      // Geen ramp: de tekst uit index.html blijft gewoon staan.
+      // Geen ramp: de tekst uit de Astro-pagina blijft gewoon staan.
       console.warn("content.json kon niet worden geladen:", err);
     });
 })();
