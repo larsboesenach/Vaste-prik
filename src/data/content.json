@@ -4,6 +4,11 @@
     "logo_alt": "Vaste Prik logo",
     "titel": "Buurtzorgcafé Vaste Prik: gezondheid en ontmoeting in Amsterdam-Oost",
     "tekst": "Kom langs voor koffie, een praatje of een activiteit rond gezondheid. Je vindt Buurtzorgcafé Vaste Prik aan de Vrolikstraat 191A in Amsterdam-Oost. De inloop is dinsdag en vrijdag van 11:00 tot 15:00 uur; activiteiten kunnen op andere dagen en tijden plaatsvinden. Bekijk de agenda voor het actuele programma. ",
+    "mededeling": {
+      "titel": "Kerstvakantie bij Vaste Prik",
+      "tekst": "Door lekkage zijn we eerder met kerstvakantie. De gewone inloop start weer in de tweede week van januari. Het Beweegspreekuur gaat door op maandag 4 en maandag 18 januari, beide keren van 15.00 tot 17.00 uur. Meedoen is gratis en aanmelden is niet nodig.",
+      "tot_en_met": "2027-01-11"
+    },
     "foto": "assets/vaste-prik-dansactiviteit.jpg",
     "foto_alt": "Dansactiviteit bij Buurtzorgcafé Vaste Prik ",
     "lightbox_foto": "assets/Dansactiviteit bij Vaste Prik.gif",
@@ -75,12 +80,52 @@
         {
           "datum": "2026-12-14",
           "afgelast": false
+        },
+        {
+          "datum": "2027-01-04",
+          "tijd": "15:00–17:00",
+          "afgelast": false
+        },
+        {
+          "datum": "2027-01-18",
+          "tijd": "15:00–17:00",
+          "afgelast": false
         }
       ]
     },
     "afwijkingen": [
       {
         "afgelast": false
+      },
+      {
+        "datum": "2026-12-22",
+        "activiteit": "Koffie & Inloop",
+        "afgelast": true
+      },
+      {
+        "datum": "2026-12-25",
+        "activiteit": "Koffie & Inloop",
+        "afgelast": true
+      },
+      {
+        "datum": "2026-12-29",
+        "activiteit": "Koffie & Inloop",
+        "afgelast": true
+      },
+      {
+        "datum": "2027-01-01",
+        "activiteit": "Koffie & Inloop",
+        "afgelast": true
+      },
+      {
+        "datum": "2027-01-05",
+        "activiteit": "Koffie & Inloop",
+        "afgelast": true
+      },
+      {
+        "datum": "2027-01-08",
+        "activiteit": "Koffie & Inloop",
+        "afgelast": true
       }
     ],
     "gezonde_ontmoeting": {

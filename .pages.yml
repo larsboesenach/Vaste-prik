@@ -33,6 +33,21 @@ content:
           - name: tekst
             label: Inleidende tekst
             type: text
+          - name: mededeling
+            label: Tijdelijke mededeling
+            type: object
+            fields:
+              - name: titel
+                label: Kop
+                type: string
+              - name: tekst
+                label: Tekst (leeg laten om de mededeling te verbergen)
+                type: text
+              - name: tot_en_met
+                label: Zichtbaar tot en met (optioneel)
+                type: date
+                options:
+                  format: yyyy-MM-dd
           - name: foto
             label: Hoofdfoto
             type: image

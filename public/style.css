@@ -286,6 +286,16 @@ p {
 .hero-copy .lead {
   max-width: 30rem;
 }
+.hero-mededeling {
+  margin: 1.25rem 0;
+  padding: 1rem 1.25rem;
+  border-left: 4px solid var(--vp-green);
+  border-radius: 0.75rem;
+  background: rgba(255, 255, 255, 0.7);
+}
+.hero-mededeling p + p {
+  margin-top: 0.35rem;
+}
 .hero-buttons {
   margin-top: 2rem;
   display: flex;
