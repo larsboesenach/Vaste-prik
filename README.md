@@ -17,18 +17,27 @@ Pages CMS gebruikt via `.pages.yml` hetzelfde bronbestand, `src/data/content.jso
 
 ### Online wijzigingen ophalen vóór het bewerken
 
-Gebruik de Git-checkout van het project. Heb je de proefversie als Git-bundel gedownload, maak dan eenmalig een checkout:
+Gebruik de Git-checkout van het project. Wil je tijdens de migratie een aparte lokale kopie van de branch met de publicatieworkflow, clone die dan eenmalig:
 
 ```sh
-git clone -b astro-stacki-proef Vaste-prik-astro.bundle Vaste-prik-astro
+git clone -b astro-stacki-publicatie https://github.com/larsboesenach/Vaste-prik.git Vaste-prik-astro
 cd Vaste-prik-astro
-git remote set-url origin https://github.com/larsboesenach/Vaste-prik.git
+npm ci
 ```
 
-Draai vóór je in Stacki begint `npm run sync` vanuit die map. Dit haalt de laatste commits van `origin/main` op en voegt ze samen met je huidige branch. Tijdens de proef komt een nieuwe agenda-invoer van Pages CMS vanuit `content.json` op GitHub terecht in `src/data/content.json` in Astro. Open of herlaad Stacki na het synchroniseren.
+Draai vóór je in Stacki begint `npm run sync` in de projectterminal (**⌘J** op Mac). Dit haalt de laatste commits van GitHub op en voegt de wijzigingen uit je gekoppelde werkbranch en `origin/main` samen met je lokale branch. Tijdens de migratie worden nieuwe agenda-items uit het huidige `content.json` op `main` meegenomen naar `src/data/content.json`. Open of herlaad Stacki na het synchroniseren.
 
 Het commando stopt bij openstaande lokale wijzigingen. Als jij en de klant dezelfde regels hebben aangepast, toont Git een mergeconflict. Los dat op of gebruik `git merge --abort` en behoud je huidige versie. Synchroniseren is een lokale handeling en publiceert niets.
 
+### Wijzigingen uit Stacki publiceren
+
+1. Draai `npm run sync` voordat je bewerkt. Gebruik een werkbranch voor wijzigingen die je eerst wilt laten controleren.
+2. Bewerk teksten en agenda-items onder **CMS → data/content.json**. Bewerk de opmaak via de Astro-componenten onder **Pages**.
+3. Bekijk de wijzigingen in Stacki’s **Git**-paneel, maak een commit en push de werkbranch naar GitHub. Open op GitHub een pull request naar `main` en wacht op de Astro-build.
+4. Merge de pull request als de build geslaagd is. Na de overstap naar GitHub Actions publiceert een merge naar `main` automatisch. Rechtstreeks pushen naar `main` via Stacki kan na de overstap als je GitHub-rechten dat toestaan.
+
 ## Publiceren op GitHub Pages
 
-De huidige productieversie wordt gepubliceerd vanaf `main` en is bereikbaar op [www.vaste-prik.nl](https://www.vaste-prik.nl/). Bij een overstap naar Astro kan GitHub Actions de map `dist/` op hetzelfde domein publiceren. Plan daarbij ook een build na de automatische agenda-opruiming, zodat de opgeschoonde inhoud live komt. [Astro-handleiding voor GitHub Pages](https://docs.astro.build/en/guides/deploy/github/)
+Tijdens de migratie publiceert GitHub Pages de bestaande site vanuit de hoofdmap van `main`. Laat de migratie-PR open tot de Astro-build slaagt en de overstap is afgestemd. Kies bij de overstap in GitHub **Settings → Pages → Build and deployment → Source → GitHub Actions**. Merge vervolgens de migratie-PR en controleer de eerste publicatie op [www.vaste-prik.nl](https://www.vaste-prik.nl/).
+
+De workflow bouwt pull requests ter controle. Publicaties draaien vanaf `main`, ook direct na de dagelijkse agenda-opruiming. Pages CMS blijft vanuit GitHub tekst, agenda en afbeeldingen opslaan. [Astro-handleiding voor GitHub Pages](https://docs.astro.build/en/guides/deploy/github/)
